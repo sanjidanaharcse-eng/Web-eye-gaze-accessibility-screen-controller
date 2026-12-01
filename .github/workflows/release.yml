@@ -1,0 +1,29 @@
+name: Release Chrome Extension
+
+on:
+  release:
+    types: [published]
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Create Extension ZIP
+        run: |
+          zip -r "web-eye-gaze-extension-${GITHUB_REF_NAME}.zip" . \
+            -x "*.git*" ".github/*" "*__MACOSX*" "*.DS_Store*"
+
+      - name: Upload ZIP to Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          files: web-eye-gaze-extension-${{ github.ref_name }}.zip
