@@ -4,7 +4,7 @@ A hands-free Chrome extension that allows users to control cursor movement, dwel
 
 ## Download & Installation
 
-1. Go to the [Releases page](https://github.com/sanjidanaharcse-eng/Web-eye-gaze-accessibility-screen-controller/releases/latest) and download `web-eye-gaze-extension-v1.0.0.zip`.
+1. Go to the [Releases page](https://github.com/sanjidanaharcse-eng/Web-eye-gaze-accessibility-screen-controller/releases/latest) and download the latest `web-eye-gaze-extension-*.zip` file.
 2. Extract the ZIP file to a folder on your computer.
 3. Open Google Chrome and go to `chrome://extensions`.
 4. Turn on **Developer mode** (top right).
