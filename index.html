@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web Eye Gaze Accessibility Screen Controller</title>
+<meta name="description" content="Hands-free Chrome extension for eye-gaze cursor control, dwell-click and edge scrolling.">
+<style>
+  :root { --bg:#0f172a; --card:#1e293b; --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 1.9rem; margin: 0 0 8px; }
+  p.lead { color: var(--muted); margin-top: 0; }
+  .card { background: var(--card); border-radius: 14px; padding: 20px; margin: 20px 0; }
+  .btn { display:inline-block; background:var(--accent); color:#0f172a; font-weight:700; padding:12px 20px; border-radius:10px; text-decoration:none; }
+  .btn:hover { filter: brightness(1.1); }
+  .btn.secondary { background: transparent; color: var(--accent); border: 2px solid var(--accent); margin-left: 8px; }
+  #version { color: var(--muted); font-size: .9rem; margin-top: 10px; }
+  ol li { margin: 8px 0; }
+  code { background:#0f172a; padding:2px 6px; border-radius:6px; }
+  a { color: var(--accent); }
+  footer { color: var(--muted); font-size: .85rem; margin-top: 40px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Web Eye Gaze Accessibility Screen Controller</h1>
+  <p class="lead">A hands-free Chrome extension that lets you control the cursor, dwell-click and edge-scroll using eye gaze, for improved web accessibility.</p>
+
+  <div class="card">
+    <h2>Download</h2>
+    <a id="download" class="btn" href="https://github.com/sanjidanaharcse-eng/Web-eye-gaze-accessibility-screen-controller/releases/latest">Download latest release</a>
+    <a class="btn secondary" href="https://github.com/sanjidanaharcse-eng/Web-eye-gaze-accessibility-screen-controller">Source code</a>
+    <div id="version">Fetching latest version...</div>
+  </div>
+
+  <div class="card">
+    <h2>Installation</h2>
+    <ol>
+      <li>Download the ZIP file above and extract it to a folder.</li>
+      <li>Open Chrome and go to <code>chrome://extensions</code>.</li>
+      <li>Turn on <strong>Developer mode</strong> (top right).</li>
+      <li>Click <strong>Load unpacked</strong> and select the extracted folder containing <code>manifest.json</code>.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Features</h2>
+    <ul>
+      <li>Cursor movement using eye gaze</li>
+      <li>Dwell-click (look at an element to click it)</li>
+      <li>Edge scrolling</li>
+    </ul>
+  </div>
+
+  <footer>Open-source under the <a href="https://github.com/sanjidanaharcse-eng/Web-eye-gaze-accessibility-screen-controller/blob/main/LICENSE">MIT License</a>.</footer>
+</main>
+
+<script>
+(function () {
+  var api = "https://api.github.com/repos/sanjidanaharcse-eng/Web-eye-gaze-accessibility-screen-controller/releases/latest";
+  fetch(api).then(function (r) { return r.json(); }).then(function (rel) {
+    var asset = (rel.assets || []).find(function (a) { return /\.zip$/.test(a.name); });
+    if (asset) document.getElementById("download").href = asset.browser_download_url;
+    document.getElementById("download").textContent = "Download " + rel.tag_name + " (ZIP)";
+    document.getElementById("version").textContent = "Latest version: " + rel.tag_name + " | Released " + new Date(rel.published_at).toLocaleDateString();
+  }).catch(function () {
+    document.getElementById("version").textContent = "See the Releases page for the latest version.";
+  });
+})();
+</script>
+</body>
+</html>
