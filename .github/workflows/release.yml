@@ -1,6 +1,6 @@
+name: Release Extension
+
 on:
-  release:
-    types: [published]
   push:
     tags:
       - 'v*'
@@ -17,11 +17,11 @@ jobs:
 
       - name: Create Extension ZIP
         run: |
-          zip -r "web-eye-gaze-extension-${GITHUB_REF_NAME}.zip" gaze-controller-extension
-            -x "*.git*" ".github/*" "*__MACOSX*" "*.DS_Store*"
+          cd gaze-controller-extension
+          zip -r "../web-eye-gaze-extension-${GITHUB_REF_NAME}.zip" . \
+            -x "*.git*" "*__MACOSX*" "*.DS_Store"
 
       - name: Upload ZIP to Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ github.ref_name }}
           files: web-eye-gaze-extension-${{ github.ref_name }}.zip
