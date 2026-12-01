@@ -1,4 +1,5 @@
-name: Release Chrome Extension
+-name: Release Chrome Extension ZIP
+run: |
 
 on:
   release:
@@ -19,7 +20,7 @@ jobs:
 
       - name: Create Extension ZIP
         run: |
-          zip -r "web-eye-gaze-extension-${GITHUB_REF_NAME}.zip" gaze-controller-extension. \
+          zip -r "web-eye-gaze-extension-${GITHUB_REF_NAME}.zip" gaze-controller-extension
             -x "*.git*" ".github/*" "*__MACOSX*" "*.DS_Store*"
 
       - name: Upload ZIP to Release
