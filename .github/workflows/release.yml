@@ -1,6 +1,3 @@
--name: Release Chrome Extension ZIP
-run: |
-
 on:
   release:
     types: [published]
